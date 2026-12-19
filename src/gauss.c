@@ -1,4 +1,5 @@
 #include "gauss.h"
+#include <math.h>
 #define MIN_PIVOT 1e-12
 /**
  * Zwraca 0 - elimnacja zakonczona sukcesem
@@ -14,6 +15,26 @@ int eliminate(Matrix *mat, Matrix *b){
     
     for(int i = 0; i < mat->r; i++)
     {
+
+		int max = i;
+		for(int j = i+1; j<mat->r; j++)
+		{
+			if(fabs(mat->data[j][i]) > fabs(mat->data[max][i]))
+				max = j;
+		}
+
+		if(max != i)
+		{
+			double *tmp = mat->data[i];
+			mat->data[i] = mat->data[max];
+			mat->data[max] = tmp;
+
+			tmp = b->data[i];
+			b->data[i] = b->data[max];
+            b->data[max] = tmp;
+
+		}
+
         double pivot = mat->data[i][i];
         
         if(pivot > -MIN_PIVOT && pivot<MIN_PIVOT)
