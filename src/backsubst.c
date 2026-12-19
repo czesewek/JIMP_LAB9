@@ -5,15 +5,18 @@
  * Zwraca 2 - błąd nieprawidłowych rozmiarów macierzy
  */
 int  backsubst(Matrix *x, Matrix *mat, Matrix *b) {
-				/**
-				 * Tutaj należy umieścić właściwą implemntację.
-				 */
+				if (x->c != 1 || x->r != mat->r || mat->c != mat->r || b->c != 1 || b->r != mat->r )
+					return 2; // zle wielkosci macierzy
+				int l_wierszy = mat->r;
+				for (int i =l_wierszy-1; i >= 0; i--) {
+					double ilepotrz = b->data[i][0];
+					for (int j=i+1;j<l_wierszy;j++) {
+						ilepotrz -= mat->data[i][j] * x->data[j][0];
+					};
+					
+					if ( mat->data[i][i] < 1e-12 && mat->data[i][i] > -1e-12) return 1; // bedzie dzielenie przez zero
 
-				/* To ponizej jest przepisaniem b do x. Nalezy to poprawic! */
-
-				int i;
-				for (i =0; i < x->r; i++) {
-								x->data[i][0] = b->data[i][0];
+					x->data[i][0] = ilepotrz / mat->data[i][i];
 				}
 
 				return 0;
