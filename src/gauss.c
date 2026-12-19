@@ -1,14 +1,40 @@
 #include "gauss.h"
-
+#define MIN_PIVOT 1e-12
 /**
  * Zwraca 0 - elimnacja zakonczona sukcesem
  * Zwraca 1 - macierz osobliwa - dzielenie przez 0
+ * Zwraca 2 - błąd nieprawidłowych rozmiarów macierzy
  */
-int eliminate(Matrix *mat, Matrix *b){
-    /**
-  	 * Tutaj należy umieścić właściwą implemntację.
-		 */
 
-		return 0;
+
+int eliminate(Matrix *mat, Matrix *b){
+
+    if (mat->c != mat->r || b->r != mat->r || b->c != 1)
+        return 2;
+    
+    for(int i = 0; i < mat->r; i++)
+    {
+        double pivot = mat->data[i][i];
+        
+        if(pivot > -MIN_PIVOT && pivot<MIN_PIVOT)
+            return 1;
+        
+        for(int j = i+1; j<mat->r; j++)
+        {
+            double factor = mat->data[j][i]/pivot;
+            
+            for(int k = i; k< mat->r; k++)
+            {
+                mat->data[j][k] -= factor * mat->data[i][k];
+            }
+            
+            b->data[j][0] -= factor * b->data[i][0];
+        }
+    }
+
+    return 0;
 }
+
+
+
 
